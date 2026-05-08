@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Needleman-Wunsch Global Alignment Tool — align two biological sequences and visualize the scoring matrix, traceback path, and optimal alignment." />
+  <title>Global Alignment — Needleman-Wunsch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <main>
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12h4l3-9 4 18 3-9h4" />
+        </svg>
+      </div>
+      <h1>Needleman-Wunsch</h1>
+      <p class="subtitle">Global Sequence Alignment</p>
+    </header>
+
+    <!-- Input Card -->
+    <section class="card input-card" id="input-section">
+      <h2>Input Sequences</h2>
+
+      <div class="input-group">
+        <label for="seq1">Sequence 1</label>
+        <input type="text" id="seq1" placeholder="e.g. GCATGCG" spellcheck="false" autocomplete="off" />
+      </div>
+
+      <div class="input-group">
+        <label for="seq2">Sequence 2</label>
+        <input type="text" id="seq2" placeholder="e.g. GATTACA" spellcheck="false" autocomplete="off" />
+      </div>
+
+      <!-- Scoring Parameters -->
+      <div class="params-row">
+        <div class="input-group small">
+          <label for="match">Match</label>
+          <input type="number" id="match" value="1" />
+        </div>
+        <div class="input-group small">
+          <label for="mismatch">Mismatch</label>
+          <input type="number" id="mismatch" value="-1" />
+        </div>
+        <div class="input-group small">
+          <label for="gap">Gap</label>
+          <input type="number" id="gap" value="-2" />
+        </div>
+      </div>
+
+      <button id="align-btn" class="btn-primary">
+        <span>Align Sequences</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+
+      <p class="error-msg" id="error-msg"></p>
+    </section>
+
+    <!-- Results Section (hidden initially) -->
+    <section class="results-section hidden" id="results-section">
+
+      <!-- Score Banner -->
+      <div class="card score-card" id="score-card">
+        <p class="score-label">Global Alignment Score</p>
+        <p class="score-value" id="score-value">0</p>
+      </div>
+
+      <!-- Alignment Card -->
+      <div class="card alignment-card" id="alignment-card">
+        <h2>Optimal Alignment</h2>
+        <div class="alignment-display" id="alignment-display"></div>
+      </div>
+
+      <!-- DP Matrix Card -->
+      <div class="card matrix-card" id="matrix-card">
+        <h2>Scoring Matrix &amp; Traceback</h2>
+        <div class="matrix-wrapper" id="matrix-wrapper"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot dot-path"></span> Traceback path</span>
+          <span class="legend-item"><span class="dot dot-diag"></span> Diagonal (match/mismatch)</span>
+          <span class="legend-item"><span class="dot dot-up"></span> Up (gap in Seq 1)</span>
+          <span class="legend-item"><span class="dot dot-left"></span> Left (gap in Seq 2)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CSC 442 — Bioinformatics &middot; Needleman-Wunsch Algorithm</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
